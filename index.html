@@ -3,30 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
+  <title>Kettle & Crumb</title>
+  <meta name="description" content="A neighbourhood café with fresh coffee, tea and baking.">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="card">
-    <h1>Login</h1>
-    <p class="subtitle">Welcome back, please sign in</p>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="#top">Kettle &amp; Crumb</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav">
+        <a href="#menu">Food &amp; drinks</a>
+        <a href="#visit">Visit us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-button" id="openCart">Order (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
 
-    <form>
-      <label for="email">Email</label>
-      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
-
-      <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
-
-      <div class="options">
-        <label class="remember"><input type="checkbox"> Remember me</label>
-        <a href="#">Forgot password?</a>
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <h1>Good coffee, warm bread, no rush.</h1>
+        <p>We bake every morning and brew all day. Pick what you like and put your order together here.</p>
+        <a class="button" href="#menu">See the menu</a>
+        <p class="status" id="openStatus"></p>
       </div>
+    </section>
 
-      <button type="submit">Login</button>
-    </form>
+    <section class="container section" id="menu">
+      <h2>Food &amp; drinks</h2>
+      <div class="menu-tools">
+        <div class="filters" id="filters" role="group" aria-label="Filter the menu">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="coffee" aria-pressed="false">Coffee</button>
+          <button data-filter="tea" aria-pressed="false">Tea</button>
+          <button data-filter="bakery" aria-pressed="false">Bakery</button>
+        </div>
+        <input type="search" id="search" placeholder="Search the menu" aria-label="Search the menu">
+      </div>
+      <ul class="menu-list" id="menuList"></ul>
+      <p id="noResults" hidden>Nothing matches that search. Try another word or choose "All".</p>
+    </section>
 
-    <p class="register">Don't have an account? <a href="#">Register</a></p>
+    <section class="visit" id="visit">
+      <div class="container visit-grid">
+        <div>
+          <h2>Visit us</h2>
+          <p>12 Orchard Lane, next to the library. There is seating inside and a small garden at the back.</p>
+        </div>
+        <table>
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Monday to Friday</th><td>7:00 – 18:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>8:00 – 17:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container section" id="contact">
+      <h2>Contact</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" aria-describedby="nameError">
+        <p class="error" id="nameError"></p>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="emailError">
+        <p class="error" id="emailError"></p>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" aria-describedby="messageError"></textarea>
+        <p class="error" id="messageError"></p>
+
+        <button class="button" type="submit">Send message</button>
+        <p id="formStatus" role="status"></p>
+      </form>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">Kettle &amp; Crumb, 12 Orchard Lane</div>
+  </footer>
+
+  <dialog id="cart" class="cart" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h2 id="cartTitle">Your order</h2>
+      <button id="closeCart">Close</button>
+    </div>
+    <ul id="cartItems"></ul>
+    <p id="cartMessage" role="status"></p>
+    <div class="cart-foot">
+      <p>Total <strong id="cartTotal"></strong></p>
+      <button class="button" id="placeOrder">Place order</button>
+    </div>
+  </dialog>
 </body>
 </html>
